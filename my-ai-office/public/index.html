@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="My AI Office — Personal creator workspace">
+  <title>My AI Office — Creator Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="My AI Office home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-copy"><b>My AI Office</b><small>Creator workspace</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link" href="#agents"><span class="nav-icon">◈</span><span>Agent Team</span></a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">☷</span><span>Task Board</span></a>
+        <a class="nav-link" href="#workflow"><span class="nav-icon">⇄</span><span>Production Flow</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="manager-card"><div class="manager-avatar">M</div><div><b>Manager</b><small>Workspace owner</small></div><span class="online-dot"></span></div>
+        <div class="local-status"><i></i> Local workspace ready</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div class="welcome">
+          <p class="eyebrow">PERSONAL CREATOR WORKSPACE</p>
+          <h1>স্বাগতম, Manager <span class="wave">👋</span></h1>
+          <p class="subheading">তুমি সিদ্ধান্ত নেবে, তোমার ৮ জন বিশেষজ্ঞ Agent কাজের দায়িত্ব পাবে।</p>
+        </div>
+        <div class="top-actions">
+          <span class="connection-pill"><i></i><span>Office online</span></span>
+          <button class="icon-button mobile-menu" id="menuBtn" type="button" aria-label="মেনু খুলুন">☰</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Workspace overview">
+        <article class="stat-card stat-purple"><div class="stat-label"><span>মোট Agent</span><span class="stat-symbol">◈</span></div><strong id="agentCount">৮</strong><small>বিশেষজ্ঞ টিম</small></article>
+        <article class="stat-card stat-blue"><div class="stat-label"><span>মোট Task</span><span class="stat-symbol">☷</span></div><strong id="taskCount">০</strong><small>এই workspace-এ</small></article>
+        <article class="stat-card stat-green"><div class="stat-label"><span>চলমান Task</span><span class="stat-symbol">◷</span></div><strong id="activeCount">০</strong><small>In progress / review</small></article>
+        <article class="stat-card stat-orange"><div class="stat-label"><span>FFmpeg</span><span class="stat-symbol">▶</span></div><strong id="ffmpegState">…</strong><small id="ffmpegNote">পরীক্ষা হচ্ছে</small></article>
+      </section>
+
+      <section class="section-block" id="agents">
+        <div class="section-heading"><div><p class="eyebrow">YOUR SPECIALIST TEAM</p><h2>তোমার ৮ জন AI Agent</h2><p class="section-description">প্রতিটি Agent-এর নির্দিষ্ট দায়িত্ব ও কাজের ক্ষেত্র রয়েছে।</p></div><span class="manager-label"><span class="tiny-dot"></span> Manager: তুমি</span></div>
+        <div class="agent-grid" id="agentGrid"><div class="loading-card">Agent team লোড হচ্ছে…</div></div>
+      </section>
+
+      <section class="content-grid">
+        <section class="surface-card assign-card" id="assign">
+          <div class="card-heading"><div><p class="eyebrow">ASSIGN WORK</p><h2>নতুন কাজ দাও</h2><p class="section-description">Agent নির্বাচন করে কাজের নির্দেশনা পাঠাও।</p></div><span class="heading-icon">✦</span></div>
+          <form id="taskForm">
+            <label>কাজের নাম<input name="title" required maxlength="140" placeholder="যেমন: ৫ মিনিটের AI ভিডিও স্ক্রিপ্ট"></label>
+            <div class="form-row">
+              <label>কোন Agent কাজ করবে?<select name="agentId" id="agentSelect" required><option value="">Agent লোড হচ্ছে…</option></select></label>
+              <label>প্ল্যাটফর্ম<select name="platform"><option>YouTube</option><option>Facebook</option><option>Both</option></select></label>
+            </div>
+            <label>কাজের নির্দেশনা<textarea name="brief" required rows="5" maxlength="5000" placeholder="বিষয়, ভাষা, ভিডিওর দৈর্ঘ্য এবং প্রয়োজনীয় নির্দেশনা লিখো…"></textarea><span class="field-hint">বিস্তারিত নির্দেশনা দিলে Agent-এর কাজের উদ্দেশ্য পরিষ্কার থাকবে।</span></label>
+            <button class="primary-button" type="submit"><span>＋</span> Agent-কে কাজ দাও</button>
+            <p class="form-message" id="formMessage" role="status">কাজ জমা দিলে এটি Task Board-এ সংরক্ষিত হবে। AI মডেল যুক্ত না হওয়া পর্যন্ত এটি কিউতে থাকবে।</p>
+          </form>
+        </section>
+
+        <section class="surface-card workflow-card" id="workflow">
+          <div class="card-heading"><div><p class="eyebrow">PRODUCTION PIPELINE</p><h2>ভিডিও তৈরির ধাপ</h2><p class="section-description">আইডিয়া থেকে প্রকাশনা পর্যন্ত কাজের প্রবাহ।</p></div><span class="heading-icon">⇄</span></div>
+          <div class="pipeline">
+            <div class="pipeline-step"><span class="step-number">01</span><div><b>Trend Research</b><small>বিষয়, ট্রেন্ড ও কীওয়ার্ড</small></div><span class="step-state">Research</span></div>
+            <div class="pipeline-step"><span class="step-number">02</span><div><b>Script + Voice</b><small>স্ক্রিপ্ট, ভয়েস ও সাবটাইটেল</small></div><span class="step-state">Create</span></div>
+            <div class="pipeline-step"><span class="step-number">03</span><div><b>SEO + Video</b><small>মেটাডেটা ও ভিডিও এডিট</small></div><span class="step-state">Produce</span></div>
+            <div class="pipeline-step"><span class="step-number">04</span><div><b>Quality Review</b><small>তথ্য, অডিও ও ভিডিও যাচাই</small></div><span class="step-state">Review</span></div>
+            <div class="pipeline-step"><span class="step-number">05</span><div><b>Manager Approval</b><small>তোমার চূড়ান্ত অনুমোদন</small></div><span class="step-state approval">Approval</span></div>
+            <div class="pipeline-step"><span class="step-number">06</span><div><b>Publish + Growth</b><small>YouTube / Facebook</small></div><span class="step-state">Publish</span></div>
+          </div>
+          <div class="security-note"><span class="security-icon">♢</span><div><b>প্রকাশনার নিরাপত্তা</b><p>তোমার চূড়ান্ত অনুমোদন ছাড়া কোনো ভিডিও প্রকাশ করা হবে না। YouTube ও Meta API/OAuth সংযোগ এখনো সেটআপ করা হয়নি।</p></div></div>
+        </section>
+      </section>
+
+      <section class="surface-card task-card" id="tasks">
+        <div class="card-heading task-heading"><div><p class="eyebrow">WORK QUEUE</p><h2>সাম্প্রতিক Task</h2><p class="section-description">জমা দেওয়া কাজ ও তাদের বর্তমান অবস্থা দেখো।</p></div><div class="task-tools"><label class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="Task খুঁজুন…" aria-label="Task খুঁজুন"></label><button class="secondary-button" id="refreshBtn" type="button">↻ Refresh</button></div></div>
+        <div class="task-summary"><span id="taskSummary">সব Task</span><span class="queue-indicator"><i></i> Queue synced</span></div>
+        <div id="taskList" class="task-list"><p class="empty-state">এখনো কোনো কাজ দেওয়া হয়নি। উপরের ফর্ম থেকে প্রথম কাজটি দাও।</p></div>
+      </section>
+      <footer>My AI Office <span>·</span> তোমার নিয়ন্ত্রণে, তোমার কনটেন্ট টিম</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
